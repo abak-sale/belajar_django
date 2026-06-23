@@ -4,20 +4,48 @@
     <meta charset="UTF-8">
     <title>Web Dinamis Saya</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; text-align: center; }
-        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; }
         h1 { color: #333; }
-        p { color: #666; font-size: 18px; }
-        .Waktu { color: #2b7a78; font-weight: bold; }
+        .meta-info { color: #666; font-size: 14px; text-align: center; background: #eee; padding: 10px; border-radius: 5px; }
+        
+        /* Style untuk artikel */
+        .card-artikel { background: #fff; border-left: 5px solid #2b7a78; padding: 15px; margin: 20px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-radius: 0 5px 5px 0; }
+        .card-artikel h2 { margin-top: 0; color: #2b7a78; }
+        .waktu-artikel { font-size: 12px; color: #999; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Selamat Datang di Web Dinamis! 🚀</h1>
-        <p>Halo, ini adalah halaman yang dipanggil menggunakan Django Template.</p>
+        <div class="header">
+            <h1>Selamat Datang di Web Dinamis! 🚀</h1>
+        </div>
+        
+        <div class="meta-info">
+            Pemilik Web: <strong>{{ nama_user }}</strong> | 
+            Waktu Server: <strong>{{ waktu_sekarang }}</strong>
+        </div>
+        
         <hr>
-        <p>Nama Pemilik Web: <strong>{{ nama_user }}</strong></p>
-        <p>Waktu Server Saat Ini: <span class="waktu">{{ waktu_sekarang }}</span></p>
+
+        <h3>📰 Daftar Artikel Terbaru:</h3>
+
+        <!-- JIKA ADA ARTIKEL DI DATABASE -->
+        {% if daftar_artikel %}
+            <!-- Lakukan perulangan untuk setiap artikel -->
+            {% for artikel in daftar_artikel %}
+                <div class="card-artikel">
+                    <h2>{{ artikel.judul }}</h2>
+                    <p class="waktu-artikel">Diterbitkan pada: {{ artikel.waktu_dibuat }}</p>
+                    <p>{{ artikel.isi }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <!-- Jika database kosong -->
+            <p>Belum ada artikel yang ditulis.</p>
+        {% endif %}
+
     </div>
 </body>
 </html>
