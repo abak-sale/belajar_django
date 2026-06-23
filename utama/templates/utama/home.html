@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Dinamis Saya</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; text-align: center; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #333; }
+        p { color: #666; font-size: 18px; }
+        .Waktu { color: #2b7a78; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Selamat Datang di Web Dinamis! 🚀</h1>
+        <p>Halo, ini adalah halaman yang dipanggil menggunakan Django Template.</p>
+        <hr>
+        <p>Nama Pemilik Web: <strong>{{ nama_user }}</strong></p>
+        <p>Waktu Server Saat Ini: <span class="waktu">{{ waktu_sekarang }}</span></p>
+    </div>
+</body>
+</html>
